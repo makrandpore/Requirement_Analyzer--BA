@@ -8,12 +8,11 @@ st.write("Convert Messy stakeholder notes into Clearn BRD, Requirements, User st
 
 #Sidebar
 
-st.side.header("Settings")
-api_key = st.sidebar.text_input("Enter Groq API"), type - "password", help = "Get free key from console.groq.com")
-
-st.sidebar.write("Model:openai/gpt-oss-120b (Locked)")
-
-st.sidebar.write("Cost: 100% Free")
+# Sidebar - API Key
+st.sidebar.header("Settings")
+api_key = st.sidebar.text_input("Enter Groq API Key", type="password", help="Get free key from console.groq.com")
+st.sidebar.write("Model: openai/gpt-oss-120b (Locked)")
+st.sidebar.write("Cost: 100% Free - Groq Free Tier")
 
 # Sample Data
 
