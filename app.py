@@ -36,7 +36,7 @@ if st.button("Load Sample Data"):
   st.session_state["messy_input"] = Sample_Data
 
 messy_input = st.text_area(
-    "paste messy notes here (Meeting /Email /【entity-WHATSAPP¦canonical_name=WhatsApp】/ Call)".
+    "paste messy notes here (Meeting /Email /【entity-WHATSAPP¦canonical_name=WhatsApp】/ Call)",
   value = st.session_state.get ("messy_input", ""),
 height = 250
 )
