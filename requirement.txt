@@ -1,4 +1,3 @@
-StreamLit 
-from groq import Groq
-Pandas 
-OpenPYXL
+groq
+streamlit
+groq
