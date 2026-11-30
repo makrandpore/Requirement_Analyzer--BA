@@ -1,12 +1,10 @@
 import streamlit as st
 from groq import Groq
 
-st.set_page_config(page_title = "AI Powered Requirement Analysis Tool", layout ="wide")
+st.set_page_config(page_title="AI-Powered Requirements Analyzer", layout="wide")
 
-st.title("AI Powered Requirement Analyzer")
-st.write("Convert Messy stakeholder notes into Clearn BRD, Requirements, User stories, and conflicts.")
-
-#Sidebar
+st.title("AI-Powered Requirements Analyzer")
+st.write("Convert messy stakeholder notes into clean BRD, Requirements, User Stories & Conflicts.")
 
 # Sidebar - API Key
 st.sidebar.header("Settings")
@@ -14,12 +12,10 @@ api_key = st.sidebar.text_input("Enter Groq API Key", type="password", help="Get
 st.sidebar.write("Model: openai/gpt-oss-120b (Locked)")
 st.sidebar.write("Cost: 100% Free - Groq Free Tier")
 
-# Sample Data
+# Sample Data - Hospital
+st.subheader("1. Input Messy Requirements")
 
-st.subheader("1. Input Messy Requirement")
-
-Sample_Data = """
-MEETING NOTES:
+sample_data = """MEETING NOTES:
 Dr. Mehta said 10-12 patients out of 40-50 do not show up daily. Ramesh said 2 patients were given same slot once. Priya said app should be in Hindi, elderly cannot use English app. Mrs. Verma said launch in 2 months, budget limited. Dr. Mehta said patient data must be secure. Insurance point was missed.
 
 EMAIL FROM ADMIN:
@@ -32,18 +28,18 @@ CALL TRANSCRIPT:
 Normal patient 10 min, new patient 15-20 min. If patient >10 min late then unclear. Cancellation up to 2 hours before full refund, after that 50% or no refund? Ask Verma ji. Doctor wants notifications on 【entity-WhatsApp¦canonical_name=WhatsApp】, not SMS.
 """
 
-if st.button("Load Sample Data"):
-  st.session_state["messy_input"] = Sample_Data
+if st.button("Load Hospital Sample Data"):
+    st.session_state["messy_input"] = sample_data
 
 messy_input = st.text_area(
-    "paste messy notes here (Meeting /Email /【entity-WHATSAPP¦canonical_name=WhatsApp】/ Call)",
-  value = st.session_state.get ("messy_input", ""),
-height = 250
+    "Paste messy notes here (Meeting / Email / 【entity-WhatsApp¦canonical_name=WhatsApp】 / Call)",
+    value=st.session_state.get("messy_input", ""),
+    height=250
 )
 
- # Master Prompt- BA Brain
-
-MASTER_PROMPT = """You are a Senior Business Analyst with 10 years experience.
+# Master Prompt - Version 2 (Your BA Brain)
+MASTER_PROMPT = """
+You are a Senior Business Analyst with 10 years experience.
 
 From the messy notes below, do:
 1. Write Problem Statement in 4 lines
